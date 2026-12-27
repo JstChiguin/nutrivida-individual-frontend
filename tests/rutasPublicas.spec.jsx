@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../src/App.jsx';
@@ -56,6 +56,21 @@ function verificarMarco() {
   expect(firmas[0].textContent).toBe(`by Chiguin${`v${paquete.version}`}`);
   expect(paquete.version).toBe('3.1.0');
 }
+
+beforeAll(async () => {
+  await Promise.all([
+    import('../src/components/paginas/Servicios.jsx'),
+    import('../src/components/paginas/DetalleServicio.jsx'),
+    import('../src/components/paginas/Nutricionistas.jsx'),
+    import('../src/components/paginas/Contacto.jsx'),
+    import('../src/paginas/Blog.jsx'),
+    import('../src/paginas/ArticuloBlog.jsx'),
+    import('../src/paginas/Nosotros.jsx'),
+    import('../src/paginas/IniciarSesion.jsx'),
+    import('../src/paginas/Registro.jsx'),
+    import('../src/paginas/PaginasDeError.jsx'),
+  ]);
+});
 
 describe('Rutas públicas: acceso directo', () => {
   beforeEach(() => {

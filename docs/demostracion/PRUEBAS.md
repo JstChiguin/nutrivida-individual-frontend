@@ -13,8 +13,6 @@ Versión 3.1.0 · Ejecutadas en local el 27-12-2026 (Windows 11, Node 24) · by 
 | `npm audit` | 0 vulnerabilidades |
 | Compilación completa y de demostración | correctas, con verificación de la firma |
 
-Observación: en una ejecución con cobertura falló una vez la prueba de la ruta `/servicios` y no se reprodujo después. Queda registrada como intermitente.
-
 ## Sobre lo publicado
 
 | Destino | Resultado |
@@ -22,6 +20,15 @@ Observación: en una ejecución con cobertura falló una vez la prueba de la rut
 | Vista previa de Cloudflare Pages | 30 superadas, 1 fallida en Firefox, 2 omitidas |
 | Producción `nutrivida-demo.pages.dev` | 31 superadas, 2 omitidas |
 
-La falla en la vista previa fue la barrera de errores capturando un error de visualización en las áreas privadas a 768 px. No se reprodujo en 52 repeticiones posteriores en Firefox y su causa no está confirmada.
+## Fallas intermitentes
 
-No verificado: dispositivos físicos, lectores de pantalla y pruebas del backend (el backend no cambió en esta etapa).
+| Falla | Estado | Comprobaciones |
+|---|---|---|
+| Prueba unitaria de rutas públicas con cobertura (encabezado no encontrado) | Reproducida 1 de 10 veces. Causa probable: la primera carga diferida de la página superaba la espera. Las páginas se cargan antes de la prueba, sin ampliar esperas | 15 de 15 repeticiones y batería completa correctas |
+| Barrera de errores en Firefox, áreas privadas a 768 px, sobre la vista previa | **Pendiente, sin corregir.** Observada una vez; causa no confirmada. Hipótesis: una recarga interrumpe la carga diferida de una página | No reproducida en 52 repeticiones sobre la vista previa ni en 75 sobre la compilación local con registro detallado |
+
+## Integración continua
+
+GitHub Actions, 27-12-2026: frontend 685 unitarias y 31 de navegador (5 omitidas: accesibilidad fuera de Chromium y generación de capturas); backend 417 pruebas, 0 omitidas.
+
+No verificado: dispositivos físicos, lectores de pantalla y despliegue del sistema completo.
