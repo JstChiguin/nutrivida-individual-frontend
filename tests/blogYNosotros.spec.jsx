@@ -109,7 +109,7 @@ describe('Página Nosotros', () => {
 
     const origenes = screen.getByRole('heading', { name: 'Nuestros orígenes' }).closest('article');
     expect(origenes.textContent).toContain(
-      'NutriVida nació como un proyecto académico colaborativo orientado a digitalizar y mejorar la gestión de las atenciones nutricionales. El código de esa etapa es de autoría compartida por el equipo original.',
+      'NutriVida nació como un proyecto académico grupal de la asignatura Desarrollo Fullstack II de Duoc UC, orientado a digitalizar y mejorar la gestión de las atenciones nutricionales. El código de esa etapa es de autoría compartida por el equipo original.',
     );
     expect(origenes.textContent).toContain('decidí continuar su desarrollo de manera independiente');
   });
@@ -129,17 +129,26 @@ describe('Página Nosotros', () => {
     expect(avatar.className).toContain('nosotros-avatar');
   });
 
-  it('reconoce el origen colaborativo sin identificar a terceros ni instituciones', () => {
+  it('reconoce al equipo académico original por nombre de pila, sin fotografías ni enlaces personales', () => {
     renderizarEn(<Nosotros />, '/nosotros');
 
     const origenes = screen.getByRole('heading', { name: 'Nuestros orígenes' }).closest('article');
+    expect(within(origenes).getByText('Grupo 3 — Equipo académico original')).toBeTruthy();
+    expect(within(origenes).getByText('Arlette, Victoria y Chiguin.')).toBeTruthy();
     expect(within(origenes).queryByRole('img')).toBeNull();
+    expect(origenes.querySelectorAll('a')).toHaveLength(1);
     expect(within(screen.getByRole('heading', { level: 2, name: 'Detrás de NutriVida' }).closest('section')).getAllByRole('img')).toHaveLength(1);
-    expect(screen.queryByRole('heading', { name: 'Un profesor que inspira' })).toBeNull();
-    const contenido = document.body.innerHTML;
-    expect(contenido).not.toMatch(/profesor|docente|asignatura|instituto|grupo \d/i);
-    const locales = document.querySelectorAll('img');
-    expect([...locales].every((imagen) => !/^https?:/.test(imagen.getAttribute('src')))).toBe(true);
+  });
+
+  it('agradece la orientación del profesor sin publicar su nombre ni su imagen', () => {
+    renderizarEn(<Nosotros />, '/nosotros');
+
+    const seccion = screen.getByRole('heading', { level: 2, name: 'Un profesor que inspira' }).closest('section');
+    expect(within(seccion).getByText('Profesor de Desarrollo Fullstack II · Duoc UC')).toBeTruthy();
+    expect(seccion.textContent).toContain('Un especial reconocimiento a mi profesor de Desarrollo Fullstack II, por sus admirables conocimientos');
+    expect(within(seccion).queryByRole('img')).toBeNull();
+    expect(seccion.querySelector('a')).toBeNull();
+    expect([...document.querySelectorAll('img')].every((imagen) => !/^https?:/.test(imagen.getAttribute('src')))).toBe(true);
   });
 
   it('indica la versión y la fecha de inicio del desarrollo individual y explica la transición sin enlaces a repositorios', () => {

@@ -2,6 +2,12 @@
 .nosotros-desarrollo { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
 .nosotros-desarrollo .nosotros-tarjeta p:last-child { margin-bottom: 0; }
 .nosotros-desarrollo .nosotros-tarjeta { display: flex; flex-direction: column; }
+.nosotros-reconocimiento { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #d5e8dc; border-radius: 14px; background: linear-gradient(135deg, #f4fbf6, #e6f6ed); }
+.nosotros-desarrollo .nosotros-iniciales { display: flex; flex: none; margin: 0; }
+.nosotros-iniciales span { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 2px solid #fff; border-radius: 50%; background: #146c43; color: #fff; font-size: 1.15rem; font-weight: 800; box-shadow: 0 4px 12px rgba(21, 71, 49, .18); }
+.nosotros-iniciales span + span { margin-left: -.6rem; }
+.nosotros-reconocimiento-titulo { margin: 0; color: var(--color-exito); font-size: 1.05rem; font-weight: 800; }
+.nosotros-reconocimiento-nombres { margin: .2rem 0 0; color: #4a5f54; font-size: .92rem; }
 .nosotros-enlace-academico { display: inline-flex; align-items: center; gap: .4rem; margin-top: .45rem; color: #0f684d; font-size: .85rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .nosotros-enlace-academico:hover { color: #0b4d38; text-decoration-thickness: 2px; }
 .nosotros-enlace-academico:focus-visible { outline: 3px solid #17865d; outline-offset: 3px; border-radius: .25rem; }
@@ -22,6 +28,20 @@
 .nosotros-tecnologias dd { margin: 0; }
 .nosotros-tecnologias ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
 .nosotros-tecnologias li { padding: .2rem .65rem; color: #0f684d; background: #e3f4eb; border: 1px solid #c5ead6; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+
+.nosotros-profesor { display: grid; gap: 1.25rem; padding: 1.5rem; background-image: linear-gradient(135deg, #f3faf6, #fff9ee); border: 1px solid #e1ece5; border-left: 5px solid #e0a526; border-radius: 1.1rem; box-shadow: var(--sombra-tarjeta); }
+.nosotros-profesor-figura { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin: 0; text-align: center; }
+.nosotros-profesor-figura figcaption { display: flex; flex-direction: column; gap: .1rem; color: var(--color-exito); font-size: .92rem; }
+.nosotros-profesor-figura figcaption strong { font-size: 1.05rem; font-weight: 800; }
+.nosotros-profesor-figura figcaption span { color: #4a5f54; font-size: .82rem; font-weight: 600; }
+.nosotros-profesor-texto strong { color: #0f684d; }
+.nosotros-profesor-texto p { margin-bottom: .85rem; }
+.nosotros-profesor-cita { margin: 1.1rem 0 0; padding: .35rem 0 .35rem 1rem; color: #0f684d; border-left: 3px solid #17865d; font-size: 1.05rem; font-style: italic; font-weight: 600; }
+.boceto-arquitectura { width: 100%; max-width: 22rem; height: auto; margin: 0 auto; color: #5fa584; opacity: .85; }
+
+@media (min-width: 768px) {
+  .nosotros-profesor { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: center; }
+}
 
 @media (min-width: 768px) {
   .nosotros-perfil { flex-direction: row; text-align: left; }

@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import avatarChiguin from '../assets/equipo/chiguin.webp';
+import BocetoArquitectura from '../components/paginas/BocetoArquitectura.jsx';
 import { INICIO_DESARROLLO_INDIVIDUAL, URL_PROYECTO_ACADEMICO, VERSION_PROGRAMA } from '../configuracion/programa.js';
 import '../estilos/nosotrosDesarrollo.css';
 
 const AVATAR_AUTORA = 'Avatar ilustrado de Chiguin Chiang, con fondo morado';
+const INICIALES_EQUIPO = ['A', 'V', 'C'];
+
 function IconoGitHub() {
   return (
     <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
@@ -100,21 +103,31 @@ export default function Nosotros() {
             <article className="nosotros-tarjeta" aria-labelledby="titulo-origenes">
               <h3 id="titulo-origenes">Nuestros orígenes</h3>
               <p>
-                NutriVida nació como un proyecto académico colaborativo orientado a digitalizar y mejorar la gestión de las
-                atenciones nutricionales. El código de esa etapa es de autoría compartida por el equipo original.
+                NutriVida nació como un proyecto académico grupal de la asignatura Desarrollo Fullstack II de Duoc UC,
+                orientado a digitalizar y mejorar la gestión de las atenciones nutricionales. El código de esa etapa es de
+                autoría compartida por el equipo original.
               </p>
               <p>
                 A partir de esa experiencia, decidí continuar su desarrollo de manera independiente para completar las
                 funcionalidades pendientes, mejorar su diseño visual y fortalecer su arquitectura, seguridad y experiencia
                 de usuario.
               </p>
-              <p className="mb-0">
-                <a className="nosotros-enlace-academico" href={URL_PROYECTO_ACADEMICO} target="_blank" rel="noopener noreferrer">
-                  <IconoGitHub />
-                  <span>Ver proyecto académico original</span>
-                  <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
-                </a>
-              </p>
+              <div className="nosotros-reconocimiento">
+                <p className="nosotros-iniciales" aria-hidden="true">
+                  {INICIALES_EQUIPO.map((inicial) => (
+                    <span key={inicial}>{inicial}</span>
+                  ))}
+                </p>
+                <div>
+                  <p className="nosotros-reconocimiento-titulo">Grupo 3 — Equipo académico original</p>
+                  <p className="nosotros-reconocimiento-nombres">Arlette, Victoria y Chiguin.</p>
+                  <a className="nosotros-enlace-academico" href={URL_PROYECTO_ACADEMICO} target="_blank" rel="noopener noreferrer">
+                    <IconoGitHub />
+                    <span>Ver proyecto académico original</span>
+                    <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+                  </a>
+                </div>
+              </div>
             </article>
 
             <article className="nosotros-tarjeta nosotros-tarjeta-acento nosotros-actual" aria-labelledby="titulo-actual">
@@ -172,6 +185,41 @@ export default function Nosotros() {
                 ))}
               </dl>
             </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="titulo-profesor" className="nosotros-bloque">
+          <h2 id="titulo-profesor" className="nosotros-titulo">Un profesor que inspira</h2>
+          <div className="nosotros-profesor">
+            <figure className="nosotros-profesor-figura">
+              <BocetoArquitectura />
+              <figcaption>
+                <strong>Orientación académica</strong>
+                <span>Profesor de Desarrollo Fullstack II · Duoc UC</span>
+              </figcaption>
+            </figure>
+            <div className="nosotros-profesor-texto">
+              <p>
+                Un especial reconocimiento a mi profesor de Desarrollo Fullstack II, por sus admirables conocimientos,
+                capacidades y vocación para enseñar.
+              </p>
+              <p>
+                Admiro especialmente{' '}
+                <strong>
+                  su manera de explicar conceptos complejos de programación y arquitectura de software mediante dibujos,
+                  diagramas y ejemplos realizados en Excalidraw
+                </strong>
+                , logrando que cada clase sea comprensible, dinámica y entretenida.
+              </p>
+              <p>
+                Su dedicación y particular forma de enseñar me motivan a seguir investigando, desarrollando proyectos y
+                adquiriendo nuevos conocimientos.
+              </p>
+              <p>Gracias por transmitir su pasión por la informática.</p>
+              <blockquote className="nosotros-profesor-cita">
+                Porque un gran profesor no solo comparte conocimientos, también inspira a querer aprender mucho más.
+              </blockquote>
+            </div>
           </div>
         </section>
 

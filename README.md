@@ -18,6 +18,12 @@ Aportes de la continuación individual: rediseño y accesibilidad de la interfaz
 
 No se incluye licencia de distribución: todos los derechos permanecen reservados y el código compartido conserva a sus autores. Procedencia de imágenes: [docs/PROCEDENCIA_DE_RECURSOS.md](docs/PROCEDENCIA_DE_RECURSOS.md).
 
+## Reconocimientos
+
+- **Proyecto académico grupal** (asignatura Desarrollo Fullstack II, Duoc UC): trabajo colaborativo de Arlette, Victoria y Chiguin.
+- **Orientación académica:** el profesor de la asignatura.
+- **Continuación individual:** desarrollada por Chiguin a partir de ese proyecto. Los aportes de esta etapa no atribuyen a una sola persona el código compartido.
+
 ## Funcionalidades
 
 | Perfil | Qué puede hacer |

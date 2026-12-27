@@ -30,3 +30,20 @@ En **Iniciar sesión** elija un rol. La barra superior permite cambiar de rol (l
 2. **Reportes**: indicadores calculados sobre la sesión en curso.
 
 ![Administrador](../capturas/demostracion/administrador.png)
+
+## Comprobación manual en computador y teléfono
+
+Dirección: `https://nutrivida.chiguin.com`. Repetir en ambos equipos; no escribir datos reales.
+
+| N.º | Acción | Resultado esperado |
+|---|---|---|
+| 1 | Abrir la dirección | Aviso de demostración y «by Chiguin v3.1.0» abajo a la derecha |
+| 2 | Iniciar sesión → Entrar como Paciente | Se abre el área de paciente |
+| 3 | Solicitar una cita y confirmarla | La cita aparece en «Mis citas» |
+| 4 | Pagar la cita; probar también el rechazo | Comprobante ficticio; el rechazo muestra un mensaje |
+| 5 | Cambiar de rol → Nutricionista → Agenda | La cita solicitada está y puede confirmarse |
+| 6 | Cambiar de rol → Administrador → Reportes | Indicadores y gráficos sin desbordes |
+| 7 | Reiniciar demostración | Los datos vuelven a su estado inicial |
+| 8 | Conócenos → Nosotros | Equipo académico, profesor y continuación individual diferenciados |
+| 9 | En el teléfono, abrir el menú y girar la pantalla | Sin desplazamiento horizontal ni botones tapados |
+| 10 | Recargar la página | La sesión y los cambios se pierden |

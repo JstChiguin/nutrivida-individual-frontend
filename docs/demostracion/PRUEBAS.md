@@ -40,6 +40,10 @@ GitHub Actions, 27-12-2026: frontend 685 unitarias y 31 de navegador; backend 42
 
 Al ejecutar solo `demo.e2e.js` se omiten 2; al ejecutar toda la carpeta `e2e/`, como hace la CI, se omiten 5.
 
+## Cierre del 27-12-2026: reconocimiento académico
+
+686 de 686 pruebas unitarias, lint sin errores, ambas compilaciones con verificación de la firma y página «Nosotros» revisada a 360, 768 y 1280 px sin desbordes.
+
 ## Dominio definitivo
 
 `https://nutrivida.chiguin.com`: 31 superadas y 2 omitidas; certificado TLS válido, redirección de HTTP a HTTPS, cabeceras aplicadas y sin código de analítica inyectado.

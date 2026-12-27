@@ -6,6 +6,7 @@ by Chiguin. El repositorio público comienza con una instantánea; los cambios a
 
 - Modalidad de demostración sin servidor, con datos ficticios.
 - Pruebas del adaptador y de navegador, e integración continua.
+- Se restaura en «Nosotros» el reconocimiento al equipo académico original y a la orientación del profesor, sin fotografías ni enlaces personales.
 
 ## 3.0.0 — 28-11-2026 a 20-12-2026
 
