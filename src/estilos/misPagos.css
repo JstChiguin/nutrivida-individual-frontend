@@ -1,0 +1,11 @@
+.pagos-filtro { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.pagos-filtro select { max-width: 14rem; }
+.pagos-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.pagos-tarjeta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; background: #fff; border: 1px solid #dce9e1; border-radius: 12px; padding: 1rem 1.25rem; }
+.pagos-tarjeta p { margin: 0; overflow-wrap: anywhere; }
+.pagos-monto { font-size: 1.2rem; font-weight: 700; color: #14532d; }
+.pagos-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.pagos-estado { border-radius: 999px; padding: .2rem .75rem; font-size: .85rem; font-weight: 600; }
+.pagos-estado-aprobado_simulado { background: #dcfce7; color: #14532d; }
+.pagos-estado-rechazado_simulado { background: #fee2e2; color: #7f1d1d; }
+.pagos-estado-anulado { background: #e5e7eb; color: #374151; }

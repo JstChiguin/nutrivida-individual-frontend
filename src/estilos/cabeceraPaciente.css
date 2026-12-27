@@ -1,0 +1,5 @@
+.cabecera-paciente { display: grid; gap: .5rem; margin-bottom: 1.25rem; }
+.cabecera-paciente-volver { justify-self: start; font-weight: 700; color: #146c43; }
+.cabecera-paciente-secciones { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.cabecera-paciente-secciones a { display: inline-block; min-height: 44px; padding: .6rem 1rem; border: 1px solid #146c43; border-radius: 999px; background: #fff; color: #146c43; font-weight: 700; text-decoration: none; }
+.cabecera-paciente-secciones a.active { background: #146c43; color: #fff; }

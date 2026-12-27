@@ -1,0 +1,83 @@
+.ventana-modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(10, 43, 31, .62);
+  animation: ventana-modal-fondo-entrada .25s ease-out both;
+}
+
+.ventana-modal {
+  --modal-acento: #0f684d;
+  --modal-suave: #e3f6ec;
+  --modal-icono: #17865d;
+  width: 100%;
+  max-width: 28rem;
+  max-height: 100%;
+  padding: 2rem 1.5rem 1.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 60px rgba(7, 56, 38, .35);
+  text-align: center;
+  animation: ventana-modal-entrada .35s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+.ventana-modal-error {
+  --modal-acento: #9b1c2c;
+  --modal-suave: #fde8ea;
+  --modal-icono: #c0392b;
+}
+
+.ventana-modal-advertencia {
+  --modal-acento: #7a4b00;
+  --modal-suave: #fff4d6;
+  --modal-icono: #b27400;
+}
+
+.ventana-modal-icono { display: block; margin: 0 auto .5rem; }
+.ventana-modal-icono-halo { fill: var(--modal-suave); transform-origin: center; animation: ventana-modal-icono-halo 1.8s ease-out .3s 2 both; }
+.ventana-modal-icono-circulo { fill: var(--modal-icono); transform-origin: center; animation: ventana-modal-icono-circulo .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+.ventana-modal-icono-marca { stroke: #fff; stroke-dasharray: 60; stroke-dashoffset: 60; animation: ventana-modal-icono-marca .45s ease-out .4s forwards; }
+.ventana-modal-icono-punto { fill: #fff; }
+
+.ventana-modal-titulo { margin: 0 0 .25rem; color: var(--modal-acento); font-size: 1.7rem; font-weight: 800; }
+.ventana-modal-saludo { margin: 0 0 .75rem; color: #146e4e; font-size: 1.15rem; font-weight: 700; }
+.ventana-modal-texto { margin: 0 0 1.5rem; color: #4a5f54; line-height: 1.6; }
+
+.ventana-modal-datos { display: grid; gap: 0; margin: 0 0 1.25rem; padding: .35rem 1rem; text-align: left; background: #f3faf6; border: 1px solid #d5ebdf; border-radius: .9rem; }
+.ventana-modal-dato { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid #e0eee6; }
+.ventana-modal-dato:first-child { border-top: 0; }
+.ventana-modal-dato dt { flex: none; color: #50625a; font-size: .78rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.ventana-modal-dato dd { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .4rem; margin: 0; color: #12251c; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+
+.ventana-modal-compacta .ventana-modal-icono { width: 76px; height: 76px; }
+.ventana-modal-compacta .ventana-modal-titulo { font-size: 1.5rem; }
+.ventana-modal-compacta .ventana-modal-texto { margin-bottom: 1rem; font-size: .95rem; }
+
+.ventana-modal-acciones { display: grid; gap: .65rem; }
+.ventana-modal .ventana-modal-boton { width: 100%; min-height: 48px; border-radius: 999px; font-size: 1rem; }
+.ventana-modal a:focus-visible, .ventana-modal button:focus-visible, .ventana-modal input:focus-visible,
+.ventana-modal select:focus-visible, .ventana-modal textarea:focus-visible { outline: 3px solid #17865d; outline-offset: 3px; }
+
+@keyframes ventana-modal-fondo-entrada { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ventana-modal-entrada { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes ventana-modal-icono-circulo { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ventana-modal-icono-marca { to { stroke-dashoffset: 0; } }
+@keyframes ventana-modal-icono-halo { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.12); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ventana-modal-fondo, .ventana-modal, .ventana-modal-icono-halo, .ventana-modal-icono-circulo { animation: none; }
+  .ventana-modal-icono-halo { opacity: 0; }
+  .ventana-modal-icono-marca { animation: none; stroke-dashoffset: 0; }
+}
+
+@media (min-width: 576px) {
+  .ventana-modal { padding: 2.25rem 2.25rem 2rem; }
+}

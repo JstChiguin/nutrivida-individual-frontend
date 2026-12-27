@@ -1,0 +1,237 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { screen, within } from '@testing-library/react';
+import Administracion from '../src/paginas/Administracion.jsx';
+import Reportes from '../src/paginas/Reportes.jsx';
+import { agendaApi } from '../src/servicios/agendaApi.js';
+import { autenticacionApi } from '../src/servicios/autenticacionApi.js';
+import { clinicoApi } from '../src/servicios/clinicoApi.js';
+import { guardarSesionDePrueba, renderizarEn, crearUsuario, pulsar } from './ayudas.jsx';
+
+vi.mock('../src/servicios/autenticacionApi.js', () => ({
+  autenticacionApi: { listarUsuarios: vi.fn(), crearUsuario: vi.fn(), cambiarEstadoUsuario: vi.fn(), cambiarRolUsuario: vi.fn(), actualizarUsuario: vi.fn() },
+}));
+vi.mock('../src/servicios/clinicoApi.js', () => ({
+  clinicoApi: {
+    listarServicios: vi.fn(), listarNutricionistas: vi.fn(), listarSolicitudesContacto: vi.fn(), listarAuditorias: vi.fn(),
+    cambiarEstadoSolicitudContacto: vi.fn(), resumirPacientes: vi.fn(), crearServicio: vi.fn(), listarPacientes: vi.fn(), autorizarNutricionista: vi.fn(),
+    retirarNutricionista: vi.fn(),
+  },
+}));
+vi.mock('../src/servicios/agendaApi.js', () => ({
+  agendaApi: {
+    contarCitasPorEstado: vi.fn(), listarServiciosMasSolicitados: vi.fn(), resumirActividadPorDia: vi.fn(),
+    resumirAtencionesPorNutricionista: vi.fn(), contarEventosDeCitas: vi.fn(), contarPacientesAtendidos: vi.fn(), listarPagos: vi.fn(), anularPago: vi.fn(),
+  },
+}));
+
+const USUARIOS = {
+  contenido: [
+    { id: 'usuario-1', nombreCompleto: 'Ana Prueba Demo', correo: 'ana@nutrivida.test', rol: 'ADMINISTRADOR', activo: true },
+    { id: 'u2', nombreCompleto: 'Luis Prueba Demo', correo: 'luis@nutrivida.test', rol: 'PACIENTE', activo: true },
+  ],
+  totalPaginas: 1,
+};
+
+describe('Administración', () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    vi.clearAllMocks();
+    guardarSesionDePrueba('ADMINISTRADOR');
+    autenticacionApi.listarUsuarios.mockResolvedValue(USUARIOS);
+  });
+
+  it('lista usuarios y desactiva una cuenta ajena', async () => {
+    autenticacionApi.cambiarEstadoUsuario.mockResolvedValue({});
+    renderizarEn(<Administracion />);
+
+    expect(await screen.findByText('Luis Prueba Demo')).toBeTruthy();
+    await crearUsuario().click(screen.getAllByRole('button', { name: 'Desactivar' })[1]);
+    await pulsar('Sí, desactivar la cuenta');
+
+    expect(autenticacionApi.cambiarEstadoUsuario).toHaveBeenCalledWith('u2', false);
+  });
+
+  it('los filtros de usuarios tienen etiqueta propia y consultan la API con el rol y el texto elegidos', async () => {
+    renderizarEn(<Administracion />);
+    await screen.findByText('Luis Prueba Demo');
+
+    await crearUsuario().selectOptions(screen.getByLabelText('Rol', { selector: '#filtro-rol' }), 'PACIENTE');
+    await crearUsuario().type(screen.getByLabelText('Buscar'), 'luis');
+
+    const ultima = autenticacionApi.listarUsuarios.mock.calls.at(-1)[0];
+    expect(ultima.rol).toBe('PACIENTE');
+    expect(ultima.texto).toBe('luis');
+    expect(document.querySelectorAll('[id="rol"]').length).toBeLessThanOrEqual(1);
+  });
+
+  it('impide que el administrador desactive su propia cuenta', async () => {
+    renderizarEn(<Administracion />);
+    await screen.findByText('Luis Prueba Demo');
+
+    expect(screen.getAllByRole('button', { name: 'Desactivar' })[0].disabled).toBe(true);
+    expect(screen.getByLabelText('Rol de Ana Prueba Demo').disabled).toBe(true);
+  });
+
+  it('cambia el rol de otro usuario', async () => {
+    autenticacionApi.cambiarRolUsuario.mockResolvedValue({});
+    renderizarEn(<Administracion />);
+
+    await crearUsuario().selectOptions(await screen.findByLabelText('Rol de Luis Prueba Demo'), 'NUTRICIONISTA');
+    await pulsar('Sí, cambiar el rol');
+
+    expect(autenticacionApi.cambiarRolUsuario).toHaveBeenCalledWith('u2', 'NUTRICIONISTA');
+  });
+
+  it('valida el formulario antes de crear un usuario', async () => {
+    renderizarEn(<Administracion />);
+    await screen.findByText('Luis Prueba Demo');
+
+    await crearUsuario().click(screen.getByRole('button', { name: 'Crear usuario' }));
+
+    expect(autenticacionApi.crearUsuario).not.toHaveBeenCalled();
+    expect(screen.getAllByRole('alert').some((alerta) => alerta.textContent.includes('obligatori'))).toBe(true);
+  });
+
+  it('cambia de sección y muestra las solicitudes de contacto', async () => {
+    clinicoApi.listarSolicitudesContacto.mockResolvedValue({
+      contenido: [{ id: 'sc1', nombre: 'Visitante Demo', correo: 'v@nutrivida.test', mensaje: 'Consulta por planes', estado: 'PENDIENTE', creadoEn: '2026-10-01T12:00:00Z' }],
+      totalPaginas: 1,
+    });
+    clinicoApi.cambiarEstadoSolicitudContacto.mockResolvedValue({});
+    renderizarEn(<Administracion />);
+
+    await crearUsuario().click(screen.getByRole('tab', { name: 'Solicitudes de contacto' }));
+    await crearUsuario().selectOptions(await screen.findByLabelText('Estado de la solicitud de Visitante Demo'), 'RESUELTA');
+
+    expect(clinicoApi.cambiarEstadoSolicitudContacto).toHaveBeenCalledWith('sc1', 'RESUELTA');
+  });
+
+  it('muestra la bitácora de auditoría', async () => {
+    clinicoApi.listarAuditorias.mockResolvedValue({
+      contenido: [{ id: 'a1', fecha: '2026-10-01T12:00:00Z', servicioOrigen: 'servicio-agenda', entidad: 'citas', operacion: 'CANCELAR_CITA', rol: 'PACIENTE' }],
+      totalPaginas: 1,
+    });
+    renderizarEn(<Administracion />);
+
+    await crearUsuario().click(screen.getByRole('tab', { name: 'Auditoría' }));
+
+    expect(await screen.findByText('CANCELAR_CITA')).toBeTruthy();
+  });
+});
+
+describe('Reportes', () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    vi.clearAllMocks();
+    guardarSesionDePrueba('ADMINISTRADOR');
+    agendaApi.contarCitasPorEstado.mockResolvedValue([{ estado: 'CONFIRMADA', cantidad: 5 }, { estado: 'CANCELADA', cantidad: 1 }]);
+    agendaApi.listarServiciosMasSolicitados.mockResolvedValue([{ servicioId: 's1', nombreServicio: 'Control nutricional', solicitudes: 4 }]);
+    agendaApi.resumirActividadPorDia.mockResolvedValue([{ fecha: '2026-11-03', citas: 3 }, { fecha: '2026-11-04', citas: 2 }]);
+    agendaApi.resumirAtencionesPorNutricionista.mockResolvedValue([
+      { nutricionistaId: 'n1', nombreNutricionista: 'Ana Ficticia', total: 6, realizadas: 4, inasistencias: 1, canceladas: 1 },
+    ]);
+    agendaApi.contarEventosDeCitas.mockResolvedValue([{ evento: 'SOLICITUD', cantidad: 6 }]);
+    agendaApi.contarPacientesAtendidos.mockResolvedValue({ pacientes: 3, atenciones: 4 });
+    clinicoApi.resumirPacientes.mockResolvedValue({ totalRegistrados: 8, activos: 7, inactivos: 1, registradosPorMes: [] });
+  });
+
+  it('presenta indicadores, gráficos y la tabla de atenciones por profesional', async () => {
+    renderizarEn(<Reportes />);
+
+    expect(await screen.findByText('Pacientes registrados')).toBeTruthy();
+    expect(screen.getByText('8')).toBeTruthy();
+    expect(screen.getByLabelText('Citas por estado')).toBeTruthy();
+    expect(screen.getByText('Control nutricional')).toBeTruthy();
+    expect(screen.getByRole('cell', { name: 'Ana Ficticia' })).toBeTruthy();
+  });
+
+  it('vuelve a consultar con el rango de fechas elegido', async () => {
+    renderizarEn(<Reportes />);
+    await screen.findByText('Pacientes registrados');
+
+    await crearUsuario().type(screen.getByLabelText('Desde'), '2026-11-01');
+
+    const ultimaLlamada = agendaApi.contarCitasPorEstado.mock.calls.at(-1)[0];
+    expect(ultimaLlamada.desde).toBeTruthy();
+  });
+});
+
+describe('Administración: edición, asignaciones y pagos', () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    vi.clearAllMocks();
+    guardarSesionDePrueba('ADMINISTRADOR');
+    autenticacionApi.listarUsuarios.mockResolvedValue(USUARIOS);
+  });
+
+  it('edita el nombre y el correo de un usuario', async () => {
+    autenticacionApi.actualizarUsuario.mockResolvedValue({});
+    renderizarEn(<Administracion />);
+
+    await crearUsuario().click((await screen.findAllByRole('button', { name: 'Editar cuenta' }))[1]);
+    const formulario = screen.getByRole('form', { name: 'Editar a Luis Prueba Demo' });
+    const nombre = within(formulario).getByLabelText('Nombre completo');
+    await crearUsuario().clear(nombre);
+    await crearUsuario().type(nombre, 'Luis Editado Demo');
+    await crearUsuario().click(within(formulario).getByRole('button', { name: 'Guardar cambios' }));
+
+    expect(autenticacionApi.actualizarUsuario).toHaveBeenCalledWith('u2', { nombreCompleto: 'Luis Editado Demo', correo: 'luis@nutrivida.test' });
+    expect(await screen.findByText('Usuario actualizado')).toBeTruthy();
+  });
+
+  it('no envía la edición de un usuario con correo inválido', async () => {
+    renderizarEn(<Administracion />);
+
+    await crearUsuario().click((await screen.findAllByRole('button', { name: 'Editar cuenta' }))[1]);
+    const correo = within(screen.getByRole('form', { name: 'Editar a Luis Prueba Demo' })).getByLabelText('Correo');
+    await crearUsuario().clear(correo);
+    await crearUsuario().type(correo, 'sin-arroba');
+    await crearUsuario().click(screen.getByRole('button', { name: 'Guardar cambios' }));
+
+    expect(autenticacionApi.actualizarUsuario).not.toHaveBeenCalled();
+  });
+
+  it('asigna y retira nutricionistas de un paciente', async () => {
+    clinicoApi.listarPacientes.mockResolvedValue({
+      contenido: [{ id: 'p1', nombreCompleto: 'Pedro Ficticio', correo: 'pedro@nutrivida.test', nutricionistasAutorizados: ['n1'] }],
+      totalPaginas: 1,
+    });
+    clinicoApi.listarNutricionistas.mockResolvedValue({
+      contenido: [{ id: 'n1', nombreCompleto: 'Ana Ficticia' }, { id: 'n2', nombreCompleto: 'Bruno Ficticio' }],
+      totalPaginas: 1,
+    });
+    clinicoApi.autorizarNutricionista.mockResolvedValue({});
+    clinicoApi.retirarNutricionista.mockResolvedValue({});
+    renderizarEn(<Administracion />);
+
+    await crearUsuario().click(screen.getByRole('tab', { name: 'Asignaciones' }));
+    await crearUsuario().selectOptions(await screen.findByLabelText('Asignar nutricionista'), 'n2');
+    await crearUsuario().click(screen.getByRole('button', { name: 'Asignar nutricionista' }));
+    expect(clinicoApi.autorizarNutricionista).toHaveBeenCalledWith('p1', 'n2');
+
+    await crearUsuario().click(await screen.findByRole('button', { name: 'Retirar a Ana Ficticia de Pedro Ficticio' }));
+    await pulsar('Sí, retirar');
+    expect(clinicoApi.retirarNutricionista).toHaveBeenCalledWith('p1', 'n1');
+  });
+
+  it('lista pagos simulados y anula solo los aprobados', async () => {
+    agendaApi.listarPagos.mockResolvedValue({
+      contenido: [
+        { id: 'g1', creadoEn: '2026-11-03T12:00:00Z', monto: 25000, estado: 'APROBADO_SIMULADO', comprobante: { numero: 'SIM-001' } },
+        { id: 'g2', creadoEn: '2026-11-03T13:00:00Z', monto: 18000, estado: 'ANULADO', comprobante: { numero: 'SIM-002' } },
+      ],
+      totalPaginas: 1,
+    });
+    agendaApi.anularPago.mockResolvedValue({});
+    renderizarEn(<Administracion />);
+
+    await crearUsuario().click(screen.getByRole('tab', { name: 'Pagos simulados' }));
+    expect(await screen.findByText('SIM-002')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /Anular pago/ })).toHaveLength(1);
+    await crearUsuario().click(screen.getByRole('button', { name: 'Anular pago SIM-001' }));
+    await pulsar('Sí, anular el pago');
+
+    expect(agendaApi.anularPago).toHaveBeenCalledWith('g1');
+    expect(await screen.findByText('Pago simulado anulado')).toBeTruthy();
+  });
+});

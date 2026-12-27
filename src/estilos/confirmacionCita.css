@@ -1,0 +1,4 @@
+.ventana-modal.confirmacion-solicitud { max-width: 30rem; padding-top: 1.5rem; }
+.confirmacion-solicitud .ventana-modal-icono { margin-bottom: .25rem; }
+
+.confirmacion-pendiente { color: #7a4b00; font-size: .85rem; font-weight: 600; }

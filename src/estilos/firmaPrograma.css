@@ -1,0 +1,33 @@
+.firma-programa {
+  position: fixed;
+  right: .75rem;
+  bottom: .6rem;
+  z-index: 1030;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .05rem;
+  padding: .2rem .55rem;
+  color: #0b3d2c;
+  line-height: 1.15;
+  text-align: right;
+  background: rgba(255, 255, 255, .72);
+  border-radius: .6rem;
+  opacity: .82;
+  pointer-events: none;
+  user-select: none;
+  backdrop-filter: blur(3px);
+}
+
+.firma-programa-autor { font-size: .8rem; font-weight: 700; letter-spacing: .02em; }
+.firma-programa-version { font-size: .68rem; font-weight: 600; letter-spacing: .03em; }
+
+@media (max-width: 575.98px) {
+  .firma-programa { right: .5rem; bottom: .4rem; padding: .15rem .45rem; }
+  .firma-programa-autor { font-size: .72rem; }
+  .firma-programa-version { font-size: .62rem; }
+}
+
+@media print {
+  .firma-programa { display: none !important; }
+}

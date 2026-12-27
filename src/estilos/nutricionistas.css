@@ -1,0 +1,15 @@
+.perfil-tarjeta { padding: 0; }
+.perfil-foto { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #e6f6ed; }
+.perfil-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .4s ease; }
+.perfil-tarjeta:hover .perfil-foto img { transform: scale(1.03); }
+.perfil-foto-inicial { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: linear-gradient(135deg, #1b9168, #0f684d); color: #fff; font-size: 4rem; font-weight: 800; }
+.perfil-contenido { display: flex; flex: 1 1 auto; flex-direction: column; gap: .6rem; padding: 1.1rem 1.25rem 1.25rem; }
+.perfil-contenido h2 { margin: 0; color: var(--color-exito); font-size: 1.15rem; font-weight: 800; }
+.perfil-especialidades { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-content: flex-start; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.perfil-especialidades li { padding: .15rem .7rem; border-radius: 999px; background: #e6f6ed; color: #1b6b47; font-size: .8rem; font-weight: 700; }
+.perfil-sin-especialidad { flex: 1 1 auto; margin: 0; color: #596e62; font-size: .9rem; }
+.perfil-contenido .boton { width: 100%; min-height: 44px; border-radius: 999px; font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) {
+  .perfil-foto img, .perfil-tarjeta:hover .perfil-foto img { transition: none; transform: none; }
+}
+.perfil-biografia { margin: 0; color: #3f5649; font-size: .9rem; line-height: 1.5; }

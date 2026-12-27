@@ -1,0 +1,19 @@
+#!/bin/sh
+raiz=$(git rev-parse --show-toplevel)
+script="$raiz/scripts/seguridad/verificar-secretos.ps1"
+if command -v powershell.exe >/dev/null 2>&1; then
+  powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$script" -Modo Preparados || exit 1
+elif command -v pwsh >/dev/null 2>&1; then
+  pwsh -NoProfile -File "$script" -Modo Preparados || exit 1
+else
+  echo "No se encontro PowerShell; no se pudo verificar secretos." >&2
+  exit 1
+fi
+previo=$(git config --global --get core.hooksPath)
+case "$previo" in
+  "~/"*) previo="$HOME/${previo#"~/"}" ;;
+esac
+if [ -n "$previo" ] && [ -x "$previo/pre-commit" ] && [ "$previo" != "$(dirname "$0")" ]; then
+  "$previo/pre-commit" "$@" || exit $?
+fi
+exit 0

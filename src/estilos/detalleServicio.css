@@ -1,0 +1,12 @@
+.detalle-volver { display: inline-block; margin-bottom: 1rem; font-weight: 700; color: #146c43; }
+.detalle-servicio { display: grid; gap: 1rem; }
+.detalle-datos { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; }
+.detalle-datos div { flex: 1 1 10rem; padding: .75rem 1rem; border: 1px solid #d5ebdf; border-radius: .9rem; background: #fff; }
+.detalle-datos dt { font-size: .85rem; color: #4a5f54; }
+.detalle-datos dd { margin: 0; font-size: 1.25rem; font-weight: 700; color: #12251c; }
+.detalle-lista { margin: 0; padding-left: 1.25rem; list-style: disc; }
+.detalle-profesionales { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.detalle-profesionales li { display: flex; align-items: center; gap: .75rem; }
+.detalle-profesionales .perfil-foto { flex: none; width: 4rem; height: 4rem; }
+.detalle-profesional-nombre { margin: 0; font-weight: 700; }
+.detalle-accion { display: flex; justify-content: center; }

@@ -1,0 +1,43 @@
+.etiqueta-estado { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .65rem .2rem .5rem; border: 1px solid transparent; border-radius: 999px; font-size: .8rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.etiqueta-estado-simbolo { font-size: .85rem; line-height: 1; }
+.etiqueta-estado-solicitada { color: #7a4b00; background: #fff4d6; border-color: #f0cf86; }
+.etiqueta-estado-confirmada { color: #0d6140; background: #e1f5ea; border-color: #9bd5b6; }
+.etiqueta-estado-rechazada { color: #9b1c2c; background: #fde8ea; border-color: #f1a9b1; }
+.etiqueta-estado-cancelada { color: #44525a; background: #eceff1; border-color: #c4cdd2; }
+.etiqueta-estado-realizada { color: #1c4d8c; background: #e3eefb; border-color: #a9c5ec; }
+.etiqueta-estado-inasistencia { color: #8a3f00; background: #ffecdb; border-color: #f2b98a; }
+
+.etiqueta-pago { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .65rem .2rem .5rem; color: #0d6140; background: #fff; border: 1px dashed #5fae8a; border-radius: 999px; font-size: .8rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+
+.cita-lista { display: grid; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+.cita-tarjeta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .85rem; padding: 1rem 1.1rem; background: #fff; border: 1px solid #e1ece5; border-left-width: 5px; border-radius: 1rem; box-shadow: 0 6px 18px rgba(21, 71, 49, .07); }
+.cita-tarjeta-solicitada { border-left-color: #e0a526; }
+.cita-tarjeta-confirmada { border-left-color: #2f9e6b; }
+.cita-tarjeta-rechazada { border-left-color: #cc4b5b; }
+.cita-tarjeta-cancelada { border-left-color: #9aa8af; }
+.cita-tarjeta-realizada { border-left-color: #4a82cc; }
+.cita-tarjeta-inasistencia { border-left-color: #e0803a; }
+
+.cita-icono { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; color: #146e4e; background: #e3f4eb; border-radius: 50%; }
+.cita-icono svg { width: 22px; height: 22px; }
+.cita-cuerpo { min-width: 0; }
+.cita-cabecera { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .4rem .75rem; margin-bottom: .55rem; }
+.cita-servicio { margin: 0; color: #0f684d; font-size: 1.15rem; font-weight: 800; line-height: 1.25; }
+.cita-etiquetas { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.cita-datos { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin: 0; }
+.cita-dato { min-width: 0; }
+.cita-dato dd { display: inline-flex; align-items: center; gap: .4rem; margin: 0; color: #26382f; font-size: .93rem; }
+.cita-dato-icono { display: inline-flex; color: #5d8a74; }
+.cita-acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; padding-top: .8rem; border-top: 1px solid #e6efe9; }
+.cita-acciones .boton { min-height: 40px; font-size: .9rem; }
+
+@media (max-width: 575.98px) {
+  .cita-tarjeta { grid-template-columns: minmax(0, 1fr); padding: .9rem; }
+  .cita-icono { display: none; }
+  .cita-datos { flex-direction: column; }
+  .cita-acciones .boton { flex: 1 1 100%; }
+}
+.filtro-fechas { margin: 0 0 .5rem; padding: 0; border: 0; min-width: 0; }
+.filtro-fechas-atajos { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.filtro-fechas-rango { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 14rem)); }
+.etiqueta-vencida { display: inline-block; padding: .15rem .6rem; border: 1px solid #8a5300; border-radius: 999px; background: #fff4d6; color: #6b4000; font-size: .78rem; font-weight: 700; }

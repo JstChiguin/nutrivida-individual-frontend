@@ -1,0 +1,82 @@
+.solicitud-pagina { width: 100%; max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+.solicitud-titulo { margin: 0 0 .75rem; color: var(--color-exito); font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; }
+.solicitud-pagina .solicitud-columnas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+.solicitud-pasos { display: grid; gap: .75rem; min-width: 0; }
+.solicitud-pagina .tarjeta-seccion.p-5 { padding: .85rem 1.1rem 1rem !important; }
+.solicitud-pagina .tarjeta-seccion .mb-4 { margin-bottom: .15rem !important; }
+.solicitud-pagina .tarjeta-seccion > .mb-4 { margin-bottom: .6rem !important; }
+.solicitud-pagina .tarjeta-seccion [role="alert"]:empty { min-height: 0; margin: 0; }
+.solicitud-pagina .tarjeta-seccion textarea { height: 5.25rem; min-height: 5.25rem; }
+.solicitud-pagina .tarjeta-seccion h2 { margin: 0; font-size: 1.05rem; }
+.solicitud-pagina .tarjeta-seccion .mb-3 { margin-bottom: .6rem !important; }
+.solicitud-pagina .tarjeta-seccion .grilla-horarios { margin-bottom: .5rem; }
+
+.indicador-pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.indicador-paso { display: flex; flex-direction: column; align-items: center; gap: .3rem; position: relative; text-align: center; font-size: .78rem; font-weight: 700; color: #5d6e65; }
+.indicador-paso::before { content: ""; position: absolute; top: .9rem; right: 50%; width: 100%; height: 3px; background: #d6e6dd; z-index: 0; }
+.indicador-paso:first-child::before { display: none; }
+.indicador-paso-completo::before, .indicador-paso-actual::before { background: #17865d; }
+.indicador-paso-numero { position: relative; z-index: 1; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #fff; border: 2px solid #b7d4c4; color: #4a5f54; font-size: .85rem; }
+.indicador-paso-completo .indicador-paso-numero { background: #17865d; border-color: #17865d; color: #fff; }
+.indicador-paso-actual .indicador-paso-numero { border-color: #17865d; color: #0f684d; box-shadow: 0 0 0 4px rgba(23, 134, 93, .18); }
+.indicador-paso-actual, .indicador-paso-completo { color: #0f684d; }
+.indicador-paso-nombre { line-height: 1.15; }
+
+.resumen-reserva { padding: 1rem 1.1rem 1.1rem; background-image: linear-gradient(180deg, #f3faf6, #fff); border: 1px solid #cfe6da; border-radius: 1rem; box-shadow: 0 8px 24px rgba(21, 71, 49, .08); }
+.resumen-reserva-titulo { margin: 0 0 .65rem; color: #0f684d; font-size: 1.05rem; font-weight: 800; }
+.resumen-reserva-lista { margin: 0 0 .9rem; padding: 0; list-style: none; }
+.resumen-reserva-fila { display: flex; align-items: center; gap: .65rem; padding: .5rem 0; border-top: 1px solid #e0eee6; }
+.resumen-reserva-fila:first-child { border-top: 0; }
+.resumen-reserva-icono { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: #e3f4eb; color: #146e4e; }
+.resumen-reserva-fila:not(.resumen-reserva-fila-completa) .resumen-reserva-icono { background: #eef2ef; color: #6b7c73; }
+.resumen-reserva-texto { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.resumen-reserva-etiqueta { color: #50625a; font-size: .75rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.resumen-reserva-valor { color: #12251c; font-size: .98rem; font-weight: 700; overflow-wrap: anywhere; }
+.resumen-reserva-pendiente { color: #5d6e65; font-size: .92rem; font-style: italic; }
+.resumen-reserva .resumen-reserva-quitar { flex: none; min-height: 32px; padding: .2rem .65rem; font-size: .8rem; }
+.resumen-reserva .resumen-reserva-enviar { width: 100%; min-height: 48px; border-radius: 999px; font-size: 1rem; }
+.resumen-reserva-ayuda { margin: .6rem 0 0; color: #50625a; font-size: .85rem; text-align: center; }
+
+.solicitud-pagina .grilla-horarios .boton[aria-pressed="true"] { box-shadow: 0 0 0 3px rgba(23, 134, 93, .3); font-weight: 800; }
+
+@media (min-width: 992px) {
+  .solicitud-pagina { padding-top: 1.75rem; }
+  .solicitud-pagina .solicitud-columnas { grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.5rem; }
+  .solicitud-pagina .resumen-reserva { position: sticky; top: 5.5rem; }
+}
+
+@media (max-width: 575.98px) {
+  .indicador-paso { font-size: .7rem; }
+  .resumen-reserva-fila { padding: .35rem 0; }
+  .resumen-reserva { padding: .85rem .9rem 1rem; }
+}
+
+.indicador-pasos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.profesional-opciones { display: grid; gap: .65rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.profesional-opcion { display: flex; align-items: flex-start; gap: .75rem; width: 100%; margin: 0; padding: .75rem; border: 1px solid #cfe6da; border-radius: .9rem; background: #fff; cursor: pointer; }
+.profesional-opcion-elegida { border-color: #146c43; box-shadow: 0 0 0 3px rgba(23, 134, 93, .25); background: #f3faf6; }
+.profesional-opcion input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .2rem; accent-color: #146c43; }
+.profesional-opcion:focus-within { outline: 3px solid #146c43; outline-offset: 2px; }
+.profesional-opcion .perfil-foto { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 50%; }
+.profesional-opcion .perfil-foto-inicial { font-size: 1.75rem; }
+.profesional-opcion-detalle { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: 1.35; }
+.profesional-opcion-nombre { font-weight: 800; color: #12251c; }
+.profesional-opcion-titulo { font-size: .85rem; color: #4a5f54; }
+.profesional-opcion-especialidades { font-size: .9rem; font-weight: 700; color: #146c43; }
+.profesional-opcion-biografia { margin-top: .25rem; font-size: .85rem; color: #4a5f54; }
+
+.horarios-jornadas { display: grid; gap: .6rem; margin: 0 0 .5rem; padding: 0; list-style: none; }
+.horarios-jornada { margin: 0 0 .35rem; font-size: .85rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: #146c43; }
+
+.revision-reserva { max-width: 36rem; margin: 0 auto; padding: 1.25rem; background: #fff; border: 1px solid #cfe6da; border-radius: 1rem; box-shadow: 0 8px 24px rgba(21, 71, 49, .08); }
+.revision-titulo { margin: 0 0 .25rem; color: #0f684d; font-size: 1.35rem; font-weight: 800; }
+.revision-titulo:focus { outline: none; }
+.revision-ayuda { margin: 0 0 .75rem; color: #4a5f54; }
+.revision-lista { margin: 0 0 1.25rem; }
+.revision-fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .55rem 0; border-top: 1px solid #e0eee6; }
+.revision-fila dt { color: #50625a; font-size: .8rem; font-weight: 700; text-transform: uppercase; }
+.revision-fila dd { margin: 0; font-weight: 700; color: #12251c; overflow-wrap: anywhere; }
+.revision-acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .65rem; }
+.revision-acciones .boton { min-height: 46px; flex: 1 1 12rem; }
+.solicitud-pagina .solicitud-columnas[hidden] { display: none; }

@@ -1,0 +1,65 @@
+.pie-profesional {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 2.75rem;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+  color: #cfdad4;
+  font-size: .85rem;
+}
+
+.pie-profesional-autoria { margin: 0; }
+
+.pie-profesional-contacto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem 1rem;
+}
+
+.pie-profesional-correo { display: inline-flex; align-items: center; gap: .35rem; }
+
+.pie-profesional a { color: #8addb6; text-decoration: underline; text-underline-offset: 2px; }
+.pie-profesional a:hover { color: #fff; }
+
+.pie-profesional-copiar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: #cfdad4;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: .5rem;
+}
+
+.pie-profesional-copiar:hover { color: #fff; border-color: #8addb6; }
+
+.pie-profesional a:focus-visible,
+.pie-profesional-copiar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.pie-profesional-aviso { min-width: 8rem; color: #fff; }
+
+.pie-profesional-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .pie-profesional, .pie-profesional-contacto { flex-direction: column; text-align: center; }
+  .pie-profesional-contacto { justify-content: center; }
+  .pie-profesional-aviso { min-width: 0; min-height: 1.2rem; }
+}
+
+@media print {
+  .pie-profesional { display: none !important; }
+}

@@ -1,0 +1,9 @@
+#!/bin/sh
+previo=$(git config --global --get core.hooksPath)
+case "$previo" in
+  "~/"*) previo="$HOME/${previo#"~/"}" ;;
+esac
+if [ -n "$previo" ] && [ -x "$previo/commit-msg" ] && [ "$previo" != "$(dirname "$0")" ]; then
+  "$previo/commit-msg" "$@" || exit $?
+fi
+exit 0

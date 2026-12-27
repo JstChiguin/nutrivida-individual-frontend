@@ -1,0 +1,33 @@
+.nosotros-subtitulo { margin-top: -.75rem; color: #4a5f54; font-size: 1.05rem; font-weight: 600; }
+.nosotros-desarrollo { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+.nosotros-desarrollo .nosotros-tarjeta p:last-child { margin-bottom: 0; }
+.nosotros-desarrollo .nosotros-tarjeta { display: flex; flex-direction: column; }
+.nosotros-enlace-academico { display: inline-flex; align-items: center; gap: .4rem; margin-top: .45rem; color: #0f684d; font-size: .85rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.nosotros-enlace-academico:hover { color: #0b4d38; text-decoration-thickness: 2px; }
+.nosotros-enlace-academico:focus-visible { outline: 3px solid #17865d; outline-offset: 3px; border-radius: .25rem; }
+.nosotros-enlace-academico svg { flex: none; }
+.nosotros-version { display: inline-block; margin: -.25rem 0 1rem; padding: .25rem .75rem; color: #0f684d; background: #e3f4eb; border: 1px solid #c5ead6; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+.nosotros-version-detalle { margin-top: .75rem; color: #4a5f54; font-size: .92rem; }
+
+.nosotros-perfil { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-bottom: 1.25rem; text-align: center; }
+.nosotros-perfil .nosotros-avatar { flex: none; }
+.nosotros-perfil:hover .nosotros-avatar { box-shadow: 0 8px 24px rgba(27, 145, 104, .35); }
+.nosotros-perfil .nosotros-nombre { margin: 0; }
+.nosotros-rol { margin: .1rem 0 0; color: #146e4e; font-weight: 700; }
+.nosotros-estudios { margin: .1rem 0 0; color: #4a5f54; }
+
+.nosotros-tecnologias-titulo { margin: 1.25rem 0 .75rem; color: var(--color-exito); font-size: 1rem; font-weight: 800; }
+.nosotros-tecnologias { display: grid; gap: .9rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 0; }
+.nosotros-tecnologias dt { margin-bottom: .35rem; color: #50625a; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.nosotros-tecnologias dd { margin: 0; }
+.nosotros-tecnologias ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
+.nosotros-tecnologias li { padding: .2rem .65rem; color: #0f684d; background: #e3f4eb; border: 1px solid #c5ead6; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+
+@media (min-width: 768px) {
+  .nosotros-perfil { flex-direction: row; text-align: left; }
+}
+
+@media (min-width: 992px) {
+  .nosotros-desarrollo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nosotros-desarrollo .nosotros-tarjeta:last-child { grid-column: 1 / -1; }
+}
