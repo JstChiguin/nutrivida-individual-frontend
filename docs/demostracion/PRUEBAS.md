@@ -44,6 +44,8 @@ Al ejecutar solo `demo.e2e.js` se omiten 2; al ejecutar toda la carpeta `e2e/`, 
 
 686 de 686 pruebas unitarias, lint sin errores, ambas compilaciones con verificación de la firma y página «Nosotros» revisada a 360, 768 y 1280 px sin desbordes.
 
+Al publicar ese cambio, la prueba de vistas públicas falló en Firefox con «Image corrupt or truncated». Los archivos publicados estaban íntegros: la prueba pasaba a la ruta siguiente mientras las imágenes seguían descargándose. Ahora espera a que la red quede en reposo. Sobre el dominio: antes, 6 fallas en 24 repeticiones; después, 30 de 30 y batería completa con 31 superadas y 2 omitidas.
+
 ## Dominio definitivo
 
 `https://nutrivida.chiguin.com`: 31 superadas y 2 omitidas; certificado TLS válido, redirección de HTTP a HTTPS, cabeceras aplicadas y sin código de analítica inyectado.

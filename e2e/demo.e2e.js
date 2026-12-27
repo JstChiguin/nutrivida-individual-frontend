@@ -160,6 +160,7 @@ for (const ancho of [360, 768, 1280]) {
       await expect(page.getByText('Cargando página…')).toHaveCount(0);
       await sinDesbordamiento(page);
       await firmaCorrecta(page);
+      await page.waitForLoadState('networkidle');
     }
   });
 
