@@ -127,9 +127,9 @@ test('dos visitantes no comparten cambios', async ({ browser, page, baseURL }) =
 
 const RUTAS_PUBLICAS = ['/', '/servicios', '/servicios/servicio-control', '/nutricionistas', '/nosotros', '/blog', '/contacto', '/iniciar-sesion', '/no-existe'];
 const RUTAS_POR_ROL = {
-  Paciente: [['Mi atención', 'Mi ficha clínica'], ['Mi atención', 'Seguimiento'], ['Mi atención', 'Mi plan'], ['Mi atención', 'Mis pagos']],
-  Nutricionista: [[null, 'Pacientes'], [null, 'Agenda']],
-  Administrador: [[null, 'Reportes'], [null, 'Administración']],
+  Paciente: [['Mi atención', 'Mi ficha clínica', 'Ficha clínica nutricional'], ['Mi atención', 'Seguimiento', 'Seguimiento nutricional'], ['Mi atención', 'Mi plan', 'Plan alimentario'], ['Mi atención', 'Mis pagos', 'Mis pagos']],
+  Nutricionista: [[null, 'Pacientes', 'Mis pacientes'], [null, 'Agenda', 'Mi agenda']],
+  Administrador: [[null, 'Reportes', 'Reportes e indicadores'], [null, 'Administración', 'Administración']],
 };
 
 async function sinDesbordamiento(page) {
@@ -171,12 +171,13 @@ for (const ancho of [360, 768, 1280]) {
       await page.reload();
       await entrar(page, rol);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      for (const [grupo, enlace] of rutas) {
+      await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
+      for (const [grupo, enlace, titulo] of rutas) {
         if (ancho < 992) {
           await page.locator('button[aria-controls="menu-secciones"]').click();
         }
         await (grupo ? menu(page, new RegExp(grupo), enlace) : enlacePrincipal(page, enlace));
-        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.getByRole('heading', { level: 1, name: titulo, exact: true })).toBeVisible();
         await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
         await sinDesbordamiento(page);
         await firmaCorrecta(page);

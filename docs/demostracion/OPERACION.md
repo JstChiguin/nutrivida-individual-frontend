@@ -15,9 +15,9 @@ La modalidad completa sigue usando `npm run dev` y `npm run build`, con las vari
 
 ## Publicar en Cloudflare Pages
 
-Estado al 27-12-2026: publicada en `https://nutrivida-demo.pages.dev`. El dominio `nutrivida.chiguin.com` está pendiente.
+Estado al 27-12-2026: publicada en `https://nutrivida.chiguin.com` (CNAME hacia `nutrivida-demo.pages.dev`).
 
-El proyecto ya existe. Las versiones recientes de wrangler pueden crear un Worker en lugar de un proyecto de Pages; la creación inicial se hizo con `--force`, que no debe usarse en publicaciones posteriores.
+El proyecto ya existe. Las versiones recientes de wrangler pueden crear un Worker en lugar de un proyecto de Pages; la creación inicial se hizo con `--force`, que no debe usarse en publicaciones posteriores. El Worker creado por error con el mismo nombre se eliminó el 27-12-2026; no tenía dominios, rutas, enlaces ni registros.
 
 La demostración se sube como archivos estáticos. La publicación se hace **desde dentro de `dist-demo/`** para que las funciones de pasarela de `functions/` no se incluyan.
 
