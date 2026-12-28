@@ -15,6 +15,8 @@ Recursos de terceros en ejecución: mosaicos de mapa de OpenStreetMap (licencia 
 | Iconografía 3D de Inicio | `public/img/iconos/` | Generada con ChatGPT | Igual que el anterior |
 | Iconos de Servicios, fotografías de Blog, portada de video y de Iniciar sesión | `public/img/servicios`, `blog`, `acceso` | Generados con ChatGPT (30-11-2026), ilustrativos | Igual que el anterior |
 | Retratos de nutricionistas ficticios | `public/img/{nombre}.png` y `.webp` | Los cuatro PNG conservan metadatos C2PA de generación con OpenAI (`gpt-image`); las personas no existen | Revisar las condiciones de uso de la herramienta |
+| Caricatura del equipo académico (Grupo 3) | `src/assets/equipo/grupo-3.webp` | Ilustración original del proyecto; sin registro de la herramienta. Recuperada del historial y editada el 27-12-2026 para retirar los tres nombres | Uso público autorizado, según confirmó el titular el 27-12-2026 |
+| Caricatura del profesor | `src/assets/equipo/profesor.webp` | Ilustración original del proyecto; sin registro de la herramienta. Recuperada del historial | Uso público autorizado, según confirmó el titular el 27-12-2026 |
 | Avatar de la autoría individual | `src/assets/equipo/chiguin.webp` | Ilustración propia del titular; sin registro de la herramienta | Confirmar |
 | Ilustración `hero-alimentacion.svg` | `src/assets/inicio/` | Sin registro | Confirmar |
 | Restos de la plantilla de Vite (`react.svg`, `vite.svg`, `hero.png`, `icons.svg`) | `src/assets/`, `public/` | Plantilla de Vite; sin referencias en la aplicación | Se pueden retirar con autorización |

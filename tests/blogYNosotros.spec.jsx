@@ -129,24 +129,27 @@ describe('Página Nosotros', () => {
     expect(avatar.className).toContain('nosotros-avatar');
   });
 
-  it('reconoce al equipo académico original por nombre de pila, sin fotografías ni enlaces personales', () => {
+  it('reconoce al equipo académico original por nombre de pila, con su caricatura original y sin enlaces personales', () => {
     renderizarEn(<Nosotros />, '/nosotros');
 
     const origenes = screen.getByRole('heading', { name: 'Nuestros orígenes' }).closest('article');
     expect(within(origenes).getByText('Grupo 3 — Equipo académico original')).toBeTruthy();
     expect(within(origenes).getByText('Arlette, Victoria y Chiguin.')).toBeTruthy();
-    expect(within(origenes).queryByRole('img')).toBeNull();
+    expect(within(origenes).getByRole('img', { name: 'Avatar ilustrado del Grupo 3, equipo académico original' }).getAttribute('src')).toMatch(/grupo-3/);
     expect(origenes.querySelectorAll('a')).toHaveLength(1);
-    expect(within(screen.getByRole('heading', { level: 2, name: 'Detrás de NutriVida' }).closest('section')).getAllByRole('img')).toHaveLength(1);
+    expect(within(screen.getByRole('heading', { level: 2, name: 'Detrás de NutriVida' }).closest('section')).getAllByRole('img')).toHaveLength(2);
   });
 
-  it('agradece la orientación del profesor sin publicar su nombre ni su imagen', () => {
+  it('agradece la orientación del profesor con su caricatura original y sin publicar su nombre', () => {
     renderizarEn(<Nosotros />, '/nosotros');
 
     const seccion = screen.getByRole('heading', { level: 2, name: 'Un profesor que inspira' }).closest('section');
     expect(within(seccion).getByText('Profesor de Desarrollo Fullstack II · Duoc UC')).toBeTruthy();
     expect(seccion.textContent).toContain('Un especial reconocimiento a mi profesor de Desarrollo Fullstack II, por sus admirables conocimientos');
-    expect(within(seccion).queryByRole('img')).toBeNull();
+    const caricatura = within(seccion).getByRole('img', { name: 'Avatar ilustrado del profesor de Desarrollo Fullstack II, con gorra y lentes' });
+    expect(caricatura.getAttribute('src')).toMatch(/profesor/);
+    expect(seccion.querySelector('svg.boceto-arquitectura')).toBeTruthy();
+    expect(seccion.innerHTML).not.toMatch(/Ponce/);
     expect(seccion.querySelector('a')).toBeNull();
     expect([...document.querySelectorAll('img')].every((imagen) => !/^https?:/.test(imagen.getAttribute('src')))).toBe(true);
   });

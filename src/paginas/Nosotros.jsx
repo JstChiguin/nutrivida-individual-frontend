@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom';
 import avatarChiguin from '../assets/equipo/chiguin.webp';
+import avatarGrupo from '../assets/equipo/grupo-3.webp';
+import avatarProfesor from '../assets/equipo/profesor.webp';
 import BocetoArquitectura from '../components/paginas/BocetoArquitectura.jsx';
 import { INICIO_DESARROLLO_INDIVIDUAL, URL_PROYECTO_ACADEMICO, VERSION_PROGRAMA } from '../configuracion/programa.js';
 import '../estilos/nosotrosDesarrollo.css';
 
 const AVATAR_AUTORA = 'Avatar ilustrado de Chiguin Chiang, con fondo morado';
-const INICIALES_EQUIPO = ['A', 'V', 'C'];
+const AVATAR_GRUPO = 'Avatar ilustrado del Grupo 3, equipo académico original';
+const AVATAR_PROFESOR = 'Avatar ilustrado del profesor de Desarrollo Fullstack II, con gorra y lentes';
 
 function IconoGitHub() {
   return (
@@ -113,11 +116,15 @@ export default function Nosotros() {
                 de usuario.
               </p>
               <div className="nosotros-reconocimiento">
-                <p className="nosotros-iniciales" aria-hidden="true">
-                  {INICIALES_EQUIPO.map((inicial) => (
-                    <span key={inicial}>{inicial}</span>
-                  ))}
-                </p>
+                <img
+                  src={avatarGrupo}
+                  alt={AVATAR_GRUPO}
+                  width="104"
+                  height="104"
+                  loading="lazy"
+                  decoding="async"
+                  className="nosotros-grupo"
+                />
                 <div>
                   <p className="nosotros-reconocimiento-titulo">Grupo 3 — Equipo académico original</p>
                   <p className="nosotros-reconocimiento-nombres">Arlette, Victoria y Chiguin.</p>
@@ -192,7 +199,15 @@ export default function Nosotros() {
           <h2 id="titulo-profesor" className="nosotros-titulo">Un profesor que inspira</h2>
           <div className="nosotros-profesor">
             <figure className="nosotros-profesor-figura">
-              <BocetoArquitectura />
+              <img
+                src={avatarProfesor}
+                alt={AVATAR_PROFESOR}
+                width="120"
+                height="120"
+                loading="lazy"
+                decoding="async"
+                className="nosotros-profesor-avatar"
+              />
               <figcaption>
                 <strong>Orientación académica</strong>
                 <span>Profesor de Desarrollo Fullstack II · Duoc UC</span>
@@ -220,6 +235,7 @@ export default function Nosotros() {
                 Porque un gran profesor no solo comparte conocimientos, también inspira a querer aprender mucho más.
               </blockquote>
             </div>
+            <BocetoArquitectura />
           </div>
         </section>
 
